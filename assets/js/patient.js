@@ -7,7 +7,15 @@ document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('add-patient-form');
 
     // Show modal
-    addBtn.addEventListener('click', () => popup.classList.remove('hidden'));
+    addBtn.addEventListener('click', () => {
+        popup.classList.toggle('hidden')
+        if (!popup.classList.contains("hidden"))
+            addBtn.innerText = "Close Popup"
+        else
+            addBtn.innerText = "Add Formule"
+    }
+
+    );
 
     // Hide modal
     [removeBtn, cancelBtn].forEach(btn => {
@@ -22,12 +30,12 @@ document.addEventListener('DOMContentLoaded', function () {
         e.preventDefault();
 
         const formData = {
-            firstName: document.getElementById('first_name').value,
-            lastName: document.getElementById('last_name').value,
-            gender: document.getElementById('gender').value,
-            phone: document.getElementById('phone').value,
-            email: document.getElementById('email').value,
-            dateOfBirth: document.getElementById('date_of_birth').value
+            firstName: document.getElementById('first_name').value.trim(),
+            lastName: document.getElementById('last_name').value.trim(),
+            gender: document.getElementById('gender').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            dateOfBirth: document.getElementById('date_of_birth').value.trim()
         };
 
         fetch('', {
