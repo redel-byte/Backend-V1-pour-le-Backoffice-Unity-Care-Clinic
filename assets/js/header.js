@@ -3,15 +3,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const hoverTracker = document.getElementById('nav-hover-tracker');
     const navContainer = document.getElementById('nav-container');
 
+    if (!navLinks || navLinks.length === 0) return; // nothing to do
+
     function updateHoverTracker(link) {
-        if (!link) return;
+        if (!link || !hoverTracker) return;
 
         const linkRect = link.getBoundingClientRect();
-        const navRect = navContainer.getBoundingClientRect();
+        const navRect = navContainer ? navContainer.getBoundingClientRect() : { left: 0 };
 
         hoverTracker.style.width = `${linkRect.width}px`;
-        hoverTracker.style.transform =
-            `translateX(${linkRect.left - navRect.left}px)`;
+        hoverTracker.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
         hoverTracker.style.opacity = '1';
     }
 
@@ -31,19 +32,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!active) active = navLinks[0];
 
-        active.classList.add('active', 'bg-white', 'shadow-sm', 'text-blue-600');
-        updateHoverTracker(active);
+        if (active) {
+            active.classList.add('active', 'bg-white', 'shadow-sm', 'text-blue-600');
+            updateHoverTracker(active);
+        }
     }
 
     navLinks.forEach(link => {
+        if (!link) return;
+
         link.addEventListener('mouseenter', () => {
             updateHoverTracker(link);
         });
 
         link.addEventListener('click', () => {
-            navLinks.forEach(l =>
-                l.classList.remove('active', 'bg-white', 'shadow-sm', 'text-blue-600')
-            );
+            navLinks.forEach(l => l && l.classList.remove('active', 'bg-white', 'shadow-sm', 'text-blue-600'));
 
             link.classList.add('active', 'bg-white', 'shadow-sm', 'text-blue-600');
             updateHoverTracker(link);
@@ -51,9 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('resize', () => {
-        const active =
-            document.querySelector('.nav-link.active') || navLinks[0];
-        updateHoverTracker(active);
+        const active = document.querySelector('.nav-link.active') || navLinks[0];
+        if (active) updateHoverTracker(active);
     });
 
     setActiveLink();

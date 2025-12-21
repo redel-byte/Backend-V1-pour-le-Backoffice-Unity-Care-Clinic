@@ -110,9 +110,13 @@ try {
                                 specialty = ?, department_id = ?, updated_at = ? 
                             WHERE id = ?");
     
+    // Ensure department_id and doctor_id are proper integers
+    $department_id = is_numeric($department_id) ? intval($department_id) : 0;
+    $doctor_id = is_numeric($doctor_id) ? intval($doctor_id) : 0;
+
     $stmt->bind_param("sssssisi", 
         $first_name, 
-        $name, 
+        $last_name, 
         $email, 
         $phone, 
         $specialty, 

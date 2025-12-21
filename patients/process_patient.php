@@ -37,7 +37,7 @@ if (empty($last_name)) {
 }
 
 // Validate Gender
-if (empty($gender) || !in_array($gender, ['Male', 'Female', 'Other'])) {
+if (empty($gender) || !in_array($gender, ['Male', 'Female', 'chle7'])) {
     $errors['gender'] = 'Please select a valid gender';
 }
 
